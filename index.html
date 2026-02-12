@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Note for You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper: #fffcf2;
+            --ink: #252422;
+            --rose: #eb5e28;
+            --heart: #d00000;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #fcefb4;
+            background-image: radial-gradient(#ffccd5 1px, transparent 1px);
+            background-size: 20px 20px;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+
+        /* The Envelope/Card */
+        .envelope {
+            background: var(--paper);
+            padding: 40px;
+            border-radius: 2px;
+            box-shadow: 20px 20px 0px rgba(0,0,0,0.05);
+            width: 90%;
+            max-width: 450px;
+            position: relative;
+            border: 1px solid #ccc;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Proposal UI */
+        #proposal-ui { text-align: center; }
+        
+        h1 { font-family: 'Dancing Script', cursive; color: var(--heart); font-size: 2.5rem; }
+
+        .btn-wrap {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 30px;
+            min-height: 150px;
+        }
+
+        button {
+            border: 2px solid var(--ink);
+            padding: 10px 25px;
+            background: transparent;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        #yesBtn { background: var(--ink); color: white; z-index: 100; }
+        #noBtn { color: var(--ink); }
+
+        /* Hidden Love Letter */
+        #love-letter {
+            display: none;
+            text-align: left;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease;
+        }
+
+        .letter-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.4rem;
+            line-height: 1.6;
+            color: var(--ink);
+            white-space: pre-line;
+        }
+
+        .stamp {
+            float: right;
+            width: 60px;
+            height: 60px;
+            border: 4px double var(--heart);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--heart);
+            font-weight: bold;
+            transform: rotate(15deg);
+            margin-top: 20px;
+        }
+
+        /* Animations */
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .beating { animation: heartBeat 0.8s infinite; }
+
+    </style>
+</head>
+<body>
+
+    <div class="envelope" id="mainContainer">
+        <div id="proposal-ui">
+            <div id="heart-icon" style="font-size: 50px; margin-bottom: 10px;">💌</div>
+            <h1 id="main-heading">Can you be my valentine?</h1>
+            
+            <div class="btn-wrap">
+                <button id="yesBtn" onclick="openLetter()">YES</button>
+                <button id="noBtn" onmouseover="handleNo()" onclick="handleNo()">NO</button>
+            </div>
+        </div>
+
+        <div id="love-letter">
+            <div class="letter-text">
+                Dearest Yumi,
+
+                I'm glad you click yes! HAHAHHA Well you don't have choice ako na to eh HAHAHHA ems kapal
+
+
+            </div>
+            <div class="stamp">SEALED</div>
+        </div>
+    </div>
+
+    <script>
+        let clickCount = 0;
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const mainHeading = document.getElementById('main-heading');
+
+        function handleNo() {
+            clickCount++;
+            
+            // Move No button
+            const x = Math.random() * 150 - 75;
+            const y = Math.random() * 150 - 75;
+            noBtn.style.transform = `translate(${x}px, ${y}px)`;
+
+            // Make Yes button grow and the heart beat faster
+            const scale = 1 + (clickCount * 0.3);
+            yesBtn.style.transform = `scale(${scale})`;
+            
+            if(clickCount > 3) {
+                document.getElementById('heart-icon').classList.add('beating');
+                mainHeading.innerText = "Don't play with my heart! 😉";
+            }
+            if(clickCount > 7) {
+                noBtn.style.display = 'none'; // Finally give up
+            }
+        }
+
+        function openLetter() {
+            // Hide Proposal UI
+            document.getElementById('proposal-ui').style.display = 'none';
+            
+            // Expand the envelope
+            const container = document.getElementById('mainContainer');
+            container.style.maxWidth = '600px';
+            container.style.background = '#ffffff';
+
+            // Show Letter
+            const letter = document.getElementById('love-letter');
+            letter.style.display = 'block';
+            setTimeout(() => {
+                letter.style.opacity = '1';
+                letter.style.transform = 'translateY(0)';
+            }, 100);
+
+            // Add some confetti or hearts
+            spawnHearts();
+        }
+
+        function spawnHearts() {
+            for(let i=0; i<30; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.style.position = 'fixed';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = '100vh';
+                heart.style.fontSize = '20px';
+                heart.style.transition = `all ${Math.random() * 2 + 2}s linear`;
+                document.body.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.style.top = '-10vh';
+                    heart.style.opacity = '0';
+                }, 100);
+            }
+        }
+    </script>
+</body>
+</html>
